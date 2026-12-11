@@ -72,8 +72,8 @@ h1 {
 
 .num, .ms {
     display: block;
-    font-size: calc(var(--s) * 2mm);
-    line-height: calc(var(--s) * 2mm);
+    font-size: calc(var(--s) * 1.9mm);
+    line-height: calc(var(--s) * 2.1mm);
     opacity: .85;
 }
 
@@ -94,7 +94,7 @@ h1 {
 .nm {
     display: block;
     font-size: calc(var(--s) * 2mm);
-    line-height: calc(var(--s) * 3.2mm);
+    line-height: calc(var(--s) * 2.9mm);
     white-space: nowrap;
 }
 
@@ -123,6 +123,14 @@ h1 {
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--s) * 1.2mm) calc(var(--s) * 4mm);
+}
+
+.foot {
+    width: calc(100% - calc(var(--s) * 8mm));
+    margin: calc(var(--s) * 2.5mm) auto 0;
+    font-size: calc(var(--s) * 2.2mm);
+    line-height: calc(var(--s) * 3mm);
+    color: #5f6368;
 }
 
 .li {
