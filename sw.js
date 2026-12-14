@@ -1,6 +1,6 @@
 /* Service Worker — перыядычная табліца (PWA)
  */
-const CACHE = 'pt-pwa-v6';
+const CACHE = 'pt-pwa-v8';
 const PRECACHE = [
   './index.html',
   './pwa-data.js',

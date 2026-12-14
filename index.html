@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Перыядычная табліца элементаў</title>
 <meta name="description" content="Перыядычная табліца хімічных элементаў з 3D-мадэлямі атамаў. Працуе без інтэрнэту.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./favicon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,17 +39,32 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.08);
   }
   .hrow { display: flex; align-items: center; gap: 10px; }
+  @media (max-width: 768px) {
+    .hrow { flex-direction: column; }
+  }
   header h1 { margin: 0; font-size: 17px; font-weight: 700; flex: 1; min-width: 0; }
   #dlbtn {
     flex: 0 0 auto; border: 1px solid #dadce0; background: #fff; color: var(--accent);
     font-size: 11px; padding: 6px 10px; border-radius: 14px; font-family: inherit;
     white-space: nowrap;
   }
+  #themebtn {
+    flex: 0 0 auto; border: 1px solid #dadce0; background: #fff;
+    font-size: 14px; padding: 4px 9px; border-radius: 14px;
+    cursor: pointer; line-height: 1.2;
+  }
   #dlbtn[disabled] { color: var(--fg-dim); }
   header p { margin: 2px 0 0; font-size: 11px; color: var(--fg-dim); }
 
   /* ---------- пошук ---------- */
-  #searchwrap { position: relative; margin-top: 8px; }
+  .hsub { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .hsub p { margin: 0; }
+  #searchwrap { position: relative; }
+  @media (min-width: 700px) {
+    .hsub { flex-direction: row; align-items: center; }
+    .hsub p { flex: 1; }
+    #searchwrap { width: 320px; flex: 0 0 auto; }
+  }
   #search {
     width: 100%; padding: 9px 12px; font-size: 14px; font-family: inherit;
     border: 1px solid #dadce0; border-radius: 10px; outline: none; background: #f8f9fa;
@@ -76,7 +90,7 @@
   /* ---------- легенда ---------- */
   .legend {
     display: flex; gap: 6px; overflow-x: auto;
-    padding: 8px 12px 0; scrollbar-width: none;
+    padding: 2px 12px; scrollbar-width: none;
   }
   .legend::-webkit-scrollbar { display: none; }
   .legend span {
@@ -187,25 +201,25 @@
   }
   .isobar { font-size: 11px; color: var(--fg-dim); margin-top: 4px; }
 
-  /* ---------- цёмная тэма ---------- */
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fg: #e8eaed;
-      --fg-dim: #9aa0a6;
-      --bg-app: #131314;
-    }
-    html, body, header, #modelbox { background: var(--bg-app); }
-    #search { background: #1e1f20; border-color: #3c4043; color: var(--fg); }
-    #search:focus { background: #1e1f20; }
-    #results { background: #1e1f20; border-color: #3c4043; }
-    #results button + button { border-top-color: #2b2c2f; }
-    #results button:active { background: #2b2c2f; }
-    #dlbtn { background: var(--bg-app); border-color: #3c4043; }
-    .props li { border-bottom-color: #2b2c2f; }
-    #sheet { background: #1e1f20; }
-    #closebtn { background: #2b2c2f; color: var(--fg); }
-    .el.c1 { box-shadow: 1px 0 0 rgba(255,255,255,.14); }
+  /* ---------- dark theme ---------- */
+  html.dark {
+    --fg: #e8eaed;
+    --fg-dim: #9aa0a6;
+    --bg-app: #131314;
   }
+  html.dark, html.dark body, html.dark header, html.dark #modelbox { background: var(--bg-app); }
+  html.dark #search { background: #1e1f20; border-color: #3c4043; color: var(--fg); }
+  html.dark #search:focus { background: #1e1f20; }
+  html.dark #results { background: #1e1f20; border-color: #3c4043; color: #fff }
+  html.dark #results button + button { border-top-color: #2b2c2f; }
+  html.dark #results button:active { background: #2b2c2f; }
+  html.dark #dlbtn, html.dark #themebtn { background: var(--bg-app); border-color: #3c4043; }
+  html.dark #themebtn { color: #FFD54F; }
+  html.dark .props li { border-bottom-color: #2b2c2f; }
+  html.dark #sheet { background: #1e1f20; }
+  html.dark #closebtn { background: #2b2c2f; color: var(--fg); }
+  html.dark .el.c1 { box-shadow: 1px 0 0 rgba(255,255,255,.14); }
+  html.dark .gh { background: var(--bg-app); }
 </style>
 </head>
 <body>
@@ -214,11 +228,14 @@
   <div class="hrow">
     <h1>Перыядычная табліца элементаў</h1>
     <button id="dlbtn">Зампяціць для афлайну</button>
+    <button id="themebtn" title="Пераключыць светлае/цёмнае афармленне" aria-label="Пераключыць тэму">🌙</button>
   </div>
-  <p>Дакраніцеся да элемента, каб убачыць 3D-мадэль атама</p>
-  <div id="searchwrap">
-    <input id="search" type="search" autocomplete="off" placeholder="Знайсці элемент: назва, сімвал або нумар…">
-    <div id="results"></div>
+  <div class="hsub">
+    <p>Дакраніцеся да элемента, каб убачыць 3D-мадэль атама</p>
+    <div id="searchwrap">
+      <input id="search" type="search" autocomplete="off" placeholder="Знайсці элемент: назва, сімвал або нумар…">
+      <div id="results"></div>
+    </div>
   </div>
 </header>
 
@@ -415,7 +432,6 @@
     next();
   });
 
-  /* ============ КАРТОЧКА ЭЛЕМЕНТА ============ */
   var backdrop = document.getElementById('backdrop');
   var sheet = document.getElementById('sheet');
   var mv = document.getElementById('mv');
@@ -473,12 +489,31 @@
   backdrop.addEventListener('click', closeSheet);
   document.getElementById('closebtn').addEventListener('click', closeSheet);
 
-  // глыбокія спасылкі: pwa.html#el16
   var m0 = location.hash.match(/^#el(\d+)$/);
   if (m0) {
     var e0 = DATA[Number(m0[1]) - 1];
     if (e0) openSheet(e0);
   }
+
+  /* ============ ТЭМА (светлая/цёмная) ============ */
+  var themebtn = document.getElementById('themebtn');
+  var THEME_KEY = 'pt-theme';
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    themebtn.textContent = dark ? '\u2600\uFE0E' : '🌙';
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#131314' : '#ffffff');
+  }
+  var savedTheme = localStorage.getItem(THEME_KEY);
+  applyTheme(savedTheme ? savedTheme === 'dark'
+                        : window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+  themebtn.addEventListener('click', function () {
+    var dark = !document.documentElement.classList.contains('dark');
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    applyTheme(dark);
+  });
 
   // ——— Service Worker ———
   if ('serviceWorker' in navigator) {
