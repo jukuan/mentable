@@ -1,6 +1,8 @@
-/* Service Worker — перыядычная табліца (PWA)
+/* Service worker for the periodic table PWA.
+ * Precaches the app shell exactly once; heavy GLB models are cached
+ * on demand (cache-first) so we don't download ~300 MB up front.
  */
-const CACHE = 'pt-pwa-v8';
+const CACHE = 'pt-pwa-v12';
 const PRECACHE = [
   './index.html',
   './pwa-data.js',
@@ -29,9 +31,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return; // іншыя крыніцы не перахопліваем
+  if (url.origin !== location.origin) return; // other origins are not intercepted
 
-  // Рэсурсы элементаў і абалонка: cache-first з дапаўненнем кэша
+  // Element resources and app shell: cache-first, filling the cache on the way
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const hit = await cache.match(req, { ignoreSearch: url.pathname.includes('/resources/') });
@@ -43,7 +45,7 @@ self.addEventListener('fetch', (event) => {
         }
         return resp;
       } catch (e) {
-        // поўнасцю афлайн: аддаём абалонку для навігацыі
+        // fully offline: serve the shell for navigations
         if (req.mode === 'navigate') {
           const shell = await cache.match('./index.html');
           if (shell) return shell;
