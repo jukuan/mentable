@@ -2,9 +2,12 @@
  * Precaches the app shell exactly once; heavy GLB models are cached
  * on demand (cache-first) so we don't download ~300 MB up front.
  */
-const CACHE = 'pt-pwa-v14';
+const CACHE = 'pt-pwa-v16';
 const PRECACHE = [
   './index.html',
+  './assets/app.css',
+  './assets/app.js',
+  './assets/core.js',
   './assets/pwa-data.js',
   './assets/model-viewer.min.js',
   './pwa.webmanifest',

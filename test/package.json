@@ -1,0 +1,9 @@
+{
+  "name": "mentable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Перыядычная табліца элементаў — Belarusian PWA periodic table",
+  "scripts": {
+    "test": "node --test ."
+  }
+}
