@@ -4,8 +4,8 @@
    Re-run after any pdf.html content change to regenerate. */
 const fs = require("fs");
 
-const SRC = "/Users/yulyan.misyukevich/proj/mentable/pdf.html";
-const OUT = "/Users/yulyan.misyukevich/proj/mentable/periodic-table.svg";
+const SRC = "pdf.html";
+const OUT = "assets/docs/periodic-table.svg";
 
 const html = fs.readFileSync(SRC, "utf8");
 const S = 4;                                   // scale factor (A0)

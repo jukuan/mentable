@@ -7,8 +7,8 @@ const os = require("os");
 const path = require("path");
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const SRC = "/Users/yulyan.misyukevich/proj/mentable/pdf.html";
-const OUT = "/Users/yulyan.misyukevich/proj/mentable/periodic-table.pdf";
+const SRC = "pdf.html";
+const OUT = "assets/docs/periodic-table.pdf";
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "a0print-"));
 const MM2IN = 1 / 25.4;
 const MARGIN = 28 * MM2IN;                 // 28mm margins
@@ -21,7 +21,7 @@ html = html
   .replace(/@media screen \{ body \{ zoom: \.25; \} \}[\s\S]*?@media print \{ body \{ zoom: 1; \} \}\n?/g, "")
   .replace(/@page\s*\{[^}]*\}/g, "@page { size: 1189mm 841mm; margin: 28mm; }");
 fs.writeFileSync(path.join(TMP, "pdf.html"), html);
-fs.copyFileSync("/Users/yulyan.misyukevich/proj/mentable/pdf.css", path.join(TMP, "pdf.css"));
+fs.copyFileSync("assets/pdf.css", path.join(TMP, "pdf.css"));
 console.log("print-copy written; @page removed:", !/@page\s*\{/.test(html), "| zoom removed:", !html.includes("zoom"));
 
 const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run",
