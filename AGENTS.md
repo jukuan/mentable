@@ -31,6 +31,7 @@ The project began as a copy of the Google "3D Periodic Table" web app and has be
 | `pdf.html` + `assets/pdf.css` | Static, script-free periodic table for PDF printing. **A0 landscape** (`--s: 4`, `@page size: A0 landscape; margin: 28mm`, screen preview via `body { zoom: .25 }`). Belarusian names. Self-contained (no JS; Google Fonts `Roboto` linked with system fallbacks). |
 | `assets/docs/periodic-table.pdf` | Print-ready **vector PDF, exact A0 landscape, single page** (generated from pdf.html via CDP, see §7). |
 | `assets/docs/periodic-table.svg` | Print-ready **vector SVG** (mm-based `viewBox 0 0 1189 841`), generated from the current pdf.html (see §7). |
+| `LICENSE`, `README.md` | MIT license for the project code; project overview with run/test instructions and third-party data attribution. |
 | `tools/` | Regeneration scripts + data (see §7, §8). |
 
 - Print-specific decisions: **"Keep A0"** for `pdf.html` (do not "restore" A4); **«Інэртны газ»** is the correct standard narkamauka spelling (user decision, overrules be.wikipedia's «Інертны»).
@@ -112,8 +113,7 @@ Scripts in the repo: **`tools/gen_pdf_cdp.js`** (→ `assets/docs/periodic-table
 
 ## 9. Git state (as of 2026-12-14)
 
-- The whole project is committed (latest: `be2404c` "Add tests, split index.html into html/css/js code") — including `tools/`, `test/`, and the 118 `.usdz` files in `resources/` (~180 MB of binaries are part of the repo history; the repo totals ~478 MB).
-- Pending: `AGENTS.md` (staged, not yet committed).
+- The whole project is committed — including `tools/`, `test/`, and the 118 `.usdz` files in `resources/` (~180 MB of binaries are part of the repo history; the repo totals ~478 MB).
 - `.gitignore` ignores `.idea/`.
 - Keep data regeneration honest: after changing `pdf.html` or datasets, re-run the generators and `npm test --prefix test` before committing.
 
