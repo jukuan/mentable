@@ -31,6 +31,7 @@ The project began as a copy of the Google "3D Periodic Table" web app and has be
 | `pdf.html` + `assets/pdf.css` | Static, script-free periodic table for PDF printing. **A0 landscape** (`--s: 4`, `@page size: A0 landscape; margin: 28mm`, screen preview via `body { zoom: .25 }`). Belarusian names. Self-contained (no JS; Google Fonts `Roboto` linked with system fallbacks). |
 | `assets/docs/periodic-table.pdf` | Print-ready **vector PDF, exact A0 landscape, single page** (generated from pdf.html via CDP, see §7). |
 | `assets/docs/periodic-table.svg` | Print-ready **vector SVG** (mm-based `viewBox 0 0 1189 841`), generated from the current pdf.html (see §7). |
+| `assets/docs/og-image.png` | 1200×630 raster of the SVG for Open Graph/Twitter cards (scrapers can't render SVG). Regenerate with `node tools/gen_og_image.js`. |
 | `LICENSE`, `README.md` | MIT license for the project code; project overview with run/test instructions and third-party data attribution. |
 | `tools/` | Regeneration scripts + data (see §7, §8). |
 
